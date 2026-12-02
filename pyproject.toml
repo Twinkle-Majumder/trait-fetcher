@@ -1,0 +1,12 @@
+[project]
+name = "trait-fetcher"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["httpx", "typer", "rich", "beautifulsoup4", "pydantic"]
+
+[project.scripts]
+trait-fetcher = "trait_fetcher.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
