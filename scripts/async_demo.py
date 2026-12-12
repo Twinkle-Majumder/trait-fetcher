@@ -25,11 +25,11 @@ async def fetch(client: httpx.AsyncClient, url: str, limit: asyncio.Semaphore):
 
 async def all_at_once() -> float:
     start = time.perf_counter()
+    limit = asyncio.Semaphore(5)                                 # badlav 1
     async with httpx.AsyncClient() as client:
-        tasks = [client.get(url) for url in URLS]
+        tasks = [fetch(client, url, limit) for url in URLS]      # badlav 2
         await asyncio.gather(*tasks)
     return time.perf_counter() - start
-
 
 if __name__ == "__main__":
     for i in range(3):
