@@ -33,6 +33,3 @@ if __name__ == "__main__":
         seq = one_by_one()
         par = asyncio.run(all_at_once())
         print(f"run {i + 1} | one by one: {seq:.2f}s | all at once: {par:.2f}s")
-git add .
-git commit -m "Test with 20 pages"
-git push
