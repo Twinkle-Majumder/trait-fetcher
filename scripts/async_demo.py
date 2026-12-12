@@ -23,10 +23,8 @@ def one_by_one() -> float:
 async def all_at_once() -> float:
     start = time.perf_counter()
     async with httpx.AsyncClient() as client:
-        # TODO 1: list banao, har URL ke liye ek client.get(url)
-        #         (abhi await mat lagana, bas coroutines ki list)
-        # TODO 2: await asyncio.gather(*tumhari_list)
-        pass
+        tasks = [client.get(url) for url in URLS]
+        await asyncio.gather(*tasks)
     return time.perf_counter() - start
 
 
