@@ -3,13 +3,13 @@ import time
 
 import httpx
 
-URLS = [
-    "https://docs.python.org/3/library/asyncio.html",
-    "https://docs.python.org/3/library/json.html",
-    "https://docs.python.org/3/library/os.html",
-    "https://docs.python.org/3/library/re.html",
-    "https://docs.python.org/3/library/sys.html",
+NAMES = [
+    "asyncio", "json", "os", "re", "sys",
+    "math", "random", "time", "datetime", "collections",
+    "itertools", "functools", "pathlib", "typing", "logging",
+    "argparse", "subprocess", "threading", "csv", "heapq",
 ]
+URLS = [f"https://docs.python.org/3/library/{name}.html" for name in NAMES]
 
 
 def one_by_one() -> float:
@@ -29,5 +29,10 @@ async def all_at_once() -> float:
 
 
 if __name__ == "__main__":
-    print(f"one by one:  {one_by_one():.2f}s")
-    print(f"all at once: {asyncio.run(all_at_once()):.2f}s")
+    for i in range(3):
+        seq = one_by_one()
+        par = asyncio.run(all_at_once())
+        print(f"run {i + 1} | one by one: {seq:.2f}s | all at once: {par:.2f}s")
+git add .
+git commit -m "Test with 20 pages"
+git push
