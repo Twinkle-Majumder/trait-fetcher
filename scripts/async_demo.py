@@ -19,6 +19,9 @@ def one_by_one() -> float:
             client.get(url)  # yahan har baar rukna padta hai
     return time.perf_counter() - start
 
+async def fetch(client: httpx.AsyncClient, url: str, limit: asyncio.Semaphore):
+    async with limit:
+        return await client.get(url)
 
 async def all_at_once() -> float:
     start = time.perf_counter()
